@@ -1,0 +1,16 @@
+{
+  "$schema": "../sdk/schemas/vt-project-sdk-v1.schema.json",
+  "contract": "vt-project-sdk/v1",
+  "sourceVersion": "2.0.1",
+  "packages": {
+    "dotnet": "2.0.1",
+    "python": "2.0.1",
+    "javascript": "2.0.1"
+  },
+  "projectContracts": [
+    "vt-project/v1",
+    "vt-version/v1",
+    "vt-ticket/v1",
+    "vt-ticket-gateway-config/v1"
+  ]
+}

@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.100
+
+      - name: Restore
+        run: dotnet restore --property:CloudflareStaticBuild=true
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore --property:CloudflareStaticBuild=true
+
+      - name: Test
+        run: dotnet test tests/shadyoakdesign.net.Tests/shadyoakdesign.net.Tests.csproj --configuration Release --no-restore --property:CloudflareStaticBuild=true
+
+      - name: Publish Cloudflare assets
+        run: ./scripts/build-cloudflare.sh

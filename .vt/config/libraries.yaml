@@ -1,0 +1,19 @@
+schema: 1
+libraries:
+  VSharp:
+    repository: vharris-psp/VSharp
+    url: https://github.com/vharris-psp/VSharp.git
+    path: libs/VSharp
+    upstream_branch: main
+    work_branch: vt/shadyoakdesign-net
+    base_commit: e40ad75d88ac7f4e771df6dedcc7768538663b5c
+    version: null
+  VTModuleSDK:
+    repository: vharris-psp/VTModuleSDK
+    url: https://github.com/vharris-psp/VTModuleSDK.git
+    path: libs/VTModuleSDK
+    upstream_branch: main
+    work_branch: vt/shadyoakdesign-net
+    base_commit: a92ac9e504c3454dcda642cf70808fc817179670
+    version: 2.0.0
+...

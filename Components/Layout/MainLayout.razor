@@ -1,0 +1,28 @@
+﻿@inherits LayoutComponentBase
+
+<div class="site-shell">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Shady Oak Design home">
+            <span class="brand-mark" aria-hidden="true">SO</span>
+            <span>Shady Oak Design</span>
+        </a>
+        <nav aria-label="Primary navigation">
+            <a href="/#services">Services</a>
+            <a href="/#about">About</a>
+            <a href="https://github.com/vharris-psp" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+    </header>
+
+    <main>
+        @Body
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="/">
+            <span class="brand-mark" aria-hidden="true">SO</span>
+            <span>Shady Oak Design</span>
+        </a>
+        <p>Thoughtful design. Practical software.</p>
+        <p>&copy; @DateTime.UtcNow.Year Shady Oak Design</p>
+    </footer>
+</div>

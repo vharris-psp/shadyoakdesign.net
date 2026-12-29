@@ -1,0 +1,6 @@
+project: shadyoakdesign.net
+environments: {dev: {role: development, mode: dotnet, targets: {run: {command: [dotnet, run, --project, shadyoakdesign.net.csproj], runtime: dotnet}, debug: {runner: process, runtime: dotnet, build: [dotnet, build, shadyoakdesign.net.csproj, --configuration, Debug], command: [dotnet, run, --project, shadyoakdesign.net.csproj, --configuration, Debug]}}}}
+schema: vt-project/v1
+type: application
+app_project: shadyoakdesign.net.csproj
+...
