@@ -1,4 +1,4 @@
-name: Build
+name: Build and deploy
 
 on:
   pull_request:
@@ -30,3 +30,35 @@ jobs:
 
       - name: Publish Cloudflare assets
         run: ./scripts/build-cloudflare.sh
+
+      - name: Preserve Cloudflare assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-assets
+          path: artifacts/cloudflare/wwwroot
+          if-no-files-found: error
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Restore Cloudflare assets
+        uses: actions/download-artifact@v5
+        with:
+          name: cloudflare-assets
+          path: artifacts/cloudflare/wwwroot
+
+      - name: Deploy to Cloudflare
+        id: deploy
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.177.0
+          command: deploy --config wrangler.jsonc
