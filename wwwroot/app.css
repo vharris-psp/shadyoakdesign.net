@@ -263,58 +263,19 @@ h2 {
     font-size: 1.03rem;
 }
 
-.contact-email {
-    margin-top: 26px;
+.contact-section {
+    grid-template-columns: 1fr;
 }
 
-.contact-email a {
-    border-bottom: 1px solid var(--line);
+.contact-copy {
+    max-width: 760px;
 }
 
-form {
-    display: grid;
-    gap: 22px;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-label {
-    display: grid;
-    gap: 9px;
+.contact-copy > p:not(.eyebrow) {
+    max-width: 620px;
+    margin: 28px 0 32px;
     color: var(--muted);
-    font-size: 0.76rem;
-    font-weight: 650;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-input,
-textarea {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--surface);
-    color: var(--text);
-    padding: 13px 14px;
-    text-transform: none;
-}
-
-textarea {
-    resize: vertical;
-}
-
-form .button {
-    justify-self: start;
-}
-
-.form-note {
-    margin: -10px 0 0;
-    color: var(--muted);
-    font-size: 0.72rem;
+    line-height: 1.75;
 }
 
 .not-found {
@@ -398,8 +359,7 @@ form .button {
         padding: 6px;
     }
 
-    .service-grid,
-    .form-row {
+    .service-grid {
         grid-template-columns: 1fr;
     }
 
